@@ -84,6 +84,26 @@ img { background:var(--white); }
 .quote-section .quote-line { display:block; width:30px; height:1px; background:var(--gold); margin:30px auto; }
 .quote-section .quote-attr { font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:.3em; text-transform:uppercase; color:var(--text-light); }
 
+/* ===== COLLECTION VIDEO ===== */
+.collection-video-wrap {
+  position:relative; width:100%; max-width:1400px; margin:0 auto 0;
+  overflow:hidden;
+}
+.collection-video-wrap video {
+  width:100%; display:block;
+  object-fit:cover;
+}
+.collection-video-wrap::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:120px;
+  background:linear-gradient(to top, #fff 0%, transparent 100%);
+  pointer-events:none;
+}
+.collection-video-wrap::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:120px;
+  background:linear-gradient(to bottom, #fff 0%, transparent 100%);
+  pointer-events:none; z-index:1;
+}
+
 /* ===== COLLECTION GALLERY ===== */
 .gallery-section { padding:0 80px 80px; max-width:1400px; margin:0 auto; }
 .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:24px; }
@@ -253,6 +273,13 @@ footer { background:var(--text-dark); color:var(--off-white); padding:80px 60px 
   <div class="item reveal reveal-delay-2"><img src="images/04-beach-A9.jpg" alt="Wide beach shot"></div>
 </div>
 <div class="spacer"></div>
+
+<!-- COLLECTION VIDEO -->
+<div class="collection-video-wrap reveal">
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="images/collection-video.mp4" type="video/mp4">
+  </video>
+</div>
 
 <!-- FULL COLLECTION GALLERY -->
 <div class="section-title reveal" id="collection">
