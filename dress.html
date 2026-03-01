@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESMERALDA SPOSA — Dress Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --white:#fff; --off-white:#faf9f7; --cream:#f5f3ef;
+  --warm-gray:#b8b2a8; --text-light:#9a9590; --text-mid:#6b6560;
+  --text-dark:#3a3530; --gold:#c5a97d; --gold-light:#d4be98;
+}
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body { background:var(--white); color:var(--text-dark); font-family:'Noto Serif KR',serif; overflow-x:hidden; }
+
+/* LOADER */
+.loader { position:fixed; inset:0; background:var(--white); z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:30px; transition:opacity .8s,visibility .8s; }
+.loader.hidden { opacity:0; visibility:hidden; }
+.loader-brand { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; letter-spacing:.5em; color:var(--text-dark); }
+.loader-line { width:120px; height:1px; background:var(--cream); position:relative; overflow:hidden; }
+.loader-line::after { content:''; position:absolute; left:-100%; top:0; width:100%; height:100%; background:var(--gold); animation:slide 1.2s ease infinite; }
+@keyframes slide { to{left:100%} }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; width:100%; z-index:100; padding:28px 60px; display:flex; justify-content:space-between; align-items:center; transition:all .5s; background:transparent; }
+nav.scrolled { background:rgba(255,255,255,.95); backdrop-filter:blur(20px); padding:18px 60px; box-shadow:0 1px 0 rgba(0,0,0,.04); }
+.nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:400; letter-spacing:.4em; color:var(--text-dark); text-decoration:none; }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { font-family:'Montserrat',sans-serif; font-size:.65rem; font-weight:400; letter-spacing:.25em; text-transform:uppercase; color:var(--text-mid); text-decoration:none; transition:color .3s; }
+.nav-links a:hover { color:var(--gold); }
+
+/* SECTIONS */
+section { padding:0; }
+.spacer { height:140px; }
+.spacer-sm { height:80px; }
+.section-title { text-align:center; margin-bottom:60px; }
+.section-title .en { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:300; letter-spacing:.25em; color:var(--text-dark); margin-bottom:14px; }
+.section-title .kr { font-family:'Noto Serif KR',serif; font-size:.85rem; font-weight:200; color:var(--text-light); letter-spacing:.15em; }
+.section-title .line { display:block; width:40px; height:1px; background:var(--gold); margin:20px auto 0; }
+
+/* HERO SPLIT */
+.dress-hero { display:grid; grid-template-columns:1.2fr 1fr; min-height:100vh; }
+.dress-hero-images { position:relative; overflow:hidden; }
+.dress-hero-images .hero-main { width:100%; height:100%; object-fit:cover; }
+.dress-hero-images .hero-sub { position:absolute; bottom:40px; right:40px; width:35%; max-width:280px; box-shadow:0 8px 40px rgba(0,0,0,.12); }
+.dress-hero-specs { display:flex; flex-direction:column; justify-content:center; padding:80px 60px; background:var(--off-white); }
+.dress-hero-specs .dress-id { font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:.4em; color:var(--gold); text-transform:uppercase; margin-bottom:12px; }
+.dress-hero-specs .dress-name { font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300; letter-spacing:.15em; color:var(--text-dark); margin-bottom:8px; }
+.dress-hero-specs .dress-designer { font-family:'Montserrat',sans-serif; font-size:.7rem; letter-spacing:.2em; color:var(--text-light); margin-bottom:40px; }
+.dress-hero-specs .dress-desc { font-size:.95rem; font-weight:200; line-height:2; color:var(--text-mid); margin-bottom:40px; max-width:440px; }
+.spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 40px; max-width:440px; }
+.spec-item .spec-label { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:6px; }
+.spec-item .spec-value { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:400; color:var(--text-dark); letter-spacing:.05em; }
+.mood-tags { display:flex; gap:10px; margin-top:30px; flex-wrap:wrap; }
+.mood-tag { font-family:'Montserrat',sans-serif; font-size:.55rem; letter-spacing:.2em; text-transform:uppercase; padding:6px 16px; border:1px solid var(--cream); color:var(--text-light); }
+
+/* IMAGES */
+.full-img { width:100%; padding:0 80px; }
+.full-img img { width:100%; display:block; }
+.full-img.narrow { max-width:1100px; margin:0 auto; padding:0 40px; }
+img { background:var(--white); }
+
+/* EDITORIAL GRID */
+.editorial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:0 80px; max-width:1400px; margin:0 auto; background:var(--white); line-height:0; font-size:0; }
+.editorial-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; transition:transform .6s; vertical-align:bottom; }
+.editorial-grid .item { overflow:hidden; line-height:0; }
+.editorial-grid .item:hover img { transform:scale(1.03); }
+
+/* LOOK LABELS */
+.look-label { text-align:center; padding:60px 0 40px; }
+.look-label .num { font-family:'Cormorant Garamond',serif; font-size:.85rem; font-weight:400; letter-spacing:.4em; color:var(--gold); margin-bottom:10px; }
+.look-label .name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; letter-spacing:.2em; color:var(--text-dark); }
+
+/* LOOKBOOK SECTION */
+.lookbook-section { margin-bottom:40px; }
+
+/* CTA */
+.cta-section { text-align:center; padding:120px 40px; background:var(--off-white); }
+.cta-section .cta-title { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; letter-spacing:.15em; color:var(--text-dark); margin-bottom:16px; }
+.cta-section .cta-sub { font-family:'Noto Serif KR',serif; font-size:.9rem; font-weight:200; color:var(--text-light); margin-bottom:40px; line-height:1.8; }
+.cta-btn { display:inline-block; font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:.35em; text-transform:uppercase; padding:16px 50px; border:1px solid var(--text-dark); color:var(--text-dark); text-decoration:none; transition:all .4s; }
+.cta-btn:hover { background:var(--text-dark); color:var(--white); }
+.back-link { display:inline-block; margin-top:20px; font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--text-light); text-decoration:none; transition:color .3s; }
+.back-link:hover { color:var(--gold); }
+
+/* FOOTER */
+footer { background:var(--text-dark); color:var(--off-white); padding:40px 60px; text-align:center; }
+footer p { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:.15em; color:rgba(255,255,255,.3); }
+
+/* NOT FOUND */
+.not-found { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:20px; }
+.not-found h1 { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; letter-spacing:.2em; }
+.not-found p { font-size:.9rem; color:var(--text-light); }
+
+/* ANIMATIONS */
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .9s,transform .9s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.15s; }
+.reveal-delay-2 { transition-delay:.3s; }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:20px 30px} nav.scrolled{padding:14px 30px} .nav-links{display:none}
+  .dress-hero{grid-template-columns:1fr;min-height:auto}
+  .dress-hero-images{height:70vh}
+  .dress-hero-specs{padding:50px 30px}
+  .dress-hero-specs .dress-name{font-size:2.5rem}
+  .full-img,.editorial-grid{padding:0 30px}
+}
+@media(max-width:640px){
+  .dress-hero-images{height:50vh}
+  .dress-hero-images .hero-sub{width:30%;bottom:20px;right:20px}
+  .dress-hero-specs{padding:40px 20px}
+  .dress-hero-specs .dress-name{font-size:1.8rem;letter-spacing:.1em}
+  .spec-grid{grid-template-columns:1fr;gap:16px}
+  .full-img,.editorial-grid{padding:0 16px}
+  .spacer{height:80px} .cta-section{padding:80px 30px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-brand">ESMERALDA</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">ESMERALDA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#collection">Collection</a></li>
+    <li><a href="index.html#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<div id="dress-content"></div>
+
+<footer>
+  <p>&copy; 2026 ESMERALDA SPOSA. All rights reserved.</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 800));
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+
+// Reveal observer
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:.1, rootMargin:'0px 0px -60px 0px' });
+
+// ===== DRESS DATA (index.html과 동일하게 유지) =====
+const DRESSES = [
+  {
+    "id": "ES-001",
+    "name": "Serenity",
+    "designer": "Imported Collection",
+    "silhouette": "A-Line",
+    "detail": "Full Lace",
+    "sleeve": "Long Sleeve",
+    "back": "V-Back with Buttons",
+    "veil": "Cathedral Length",
+    "mood": ["Classic", "Romantic"],
+    "venue": ["Cathedral", "Hotel", "Studio"],
+    "description": "클래식한 풀 레이스 A라인 드레스. 섬세한 콩단추 V백 디테일과 캐시드럴 길이의 베일이 우아한 실루엣을 완성합니다.",
+    "images": { "main": "images/ES-001/main.jpg", "sub": "images/ES-001/sub.jpg" },
+    "featured": true,
+    "lookbook": {
+      "indoor": ["images/03-indoor-A1.jpg","images/03-indoor-A2.jpg","images/03-indoor-A3.jpg","images/03-indoor-B1.jpg","images/03-indoor-B2.jpg","images/03-indoor-B3.jpg","images/03-indoor-C1.jpg","images/03-indoor-C2.jpg","images/03-indoor-C3.jpg"],
+      "outdoor": ["images/04-beach-A1.jpg","images/04-beach-A2.jpg","images/04-beach-A3.jpg","images/04-beach-A4.jpg","images/04-beach-M5.jpg","images/04-beach-C6.jpg","images/04-beach-A7.jpg","images/04-beach-ECU.jpg","images/04-beach-A9.jpg"]
+    }
+  },
+  {
+    "id": "ES-002",
+    "name": "Grace",
+    "designer": "Imported Collection",
+    "silhouette": "Ball Gown",
+    "detail": "Satin & Organza",
+    "sleeve": "Strapless",
+    "back": "Zip-Up",
+    "veil": "Chapel Length Lace Trim",
+    "mood": ["Elegant", "Modern Classic"],
+    "venue": ["Hotel", "Cathedral", "Studio"],
+    "description": "모던 클래식의 정수를 보여주는 스트랩리스 볼가운. 고급스러운 새틴과 오간자가 어우러진 풍성한 스커트와 레이스 트림 베일이 웅장하면서도 우아한 실루엣을 완성합니다.",
+    "images": { "main": "images/ES-002/main.jpg", "sub": "images/ES-002/sub.jpg" },
+    "featured": false,
+    "lookbook": {
+      "fullbleed_indoor": "images/ES-002/ES-003-ranch-A6.jpg",
+      "fullbleed_outdoor": "images/ES-002/main-garden.jpg",
+      "indoor_title": "The Studio",
+      "outdoor_title": "Golden Ranch",
+      "indoor": ["images/ES-002/ES-002-studio-A1.jpg","images/ES-002/ES-002-studio-A2.jpg","images/ES-002/ES-002-studio-A3.jpg","images/ES-002/ES-002-studio-B1.jpg","images/ES-002/ES-002-studio-B2.jpg","images/ES-002/ES-002-studio-B3.jpg","images/ES-002/ES-002-studio-C1.jpg","images/ES-002/ES-002-studio-C2.jpg","images/ES-002/ES-002-studio-C3.jpg"],
+      "outdoor": ["images/ES-002/ES-003-ranch-A1.jpg","images/ES-002/ES-003-ranch-A2.jpg","images/ES-002/ES-003-ranch-A3.jpg","images/ES-002/ES-003-ranch-A4.jpg","images/ES-002/ES-003-ranch-A5.jpg","images/ES-002/ES-003-ranch-A6.jpg","images/ES-002/ES-003-ranch-A7.jpg","images/ES-002/ES-003-ranch-A8.jpg","images/ES-002/ES-003-ranch-A9.jpg"]
+    }
+  },
+  {
+    "id": "ES-003",
+    "name": "Rosalia",
+    "designer": "Imported Collection",
+    "silhouette": "A-Line",
+    "detail": "Blush Lace & Tulle",
+    "sleeve": "Off-Shoulder Cap",
+    "back": "V-Back with Covered Buttons",
+    "veil": "Cathedral Length",
+    "mood": ["Romantic", "Dreamy"],
+    "venue": ["Garden", "Cathedral", "Hotel"],
+    "description": "로맨틱한 블러쉬 핑크 A라인 드레스. 섬세한 플로럴 레이스와 오프숄더 캡 슬리브가 여성스러운 실루엣을 완성하며, 이탈리안 가든의 황금빛 햇살 아래 더욱 빛나는 드레스입니다.",
+    "images": {
+      "main": "images/ES-003/main.jpg",
+      "sub": "images/ES-003/sub.jpg"
+    },
+    "featured": false,
+    "lookbook": {
+      "fullbleed_indoor": "images/ES-003/main.jpg",
+      "fullbleed_outdoor": "images/ES-003/main-garden.jpg",
+      "indoor_title": "The Studio",
+      "outdoor_title": "Italian Garden",
+      "indoor": ["images/ES-003/ES-003-studio-A1.jpg","images/ES-003/ES-003-studio-A2.jpg","images/ES-003/ES-003-studio-A3.jpg","images/ES-003/ES-003-studio-B1.jpg","images/ES-003/ES-003-studio-BCU.jpg","images/ES-003/ES-003-studio-B3.jpg","images/ES-003/ES-003-studio-C1.jpg","images/ES-003/ES-003-studio-C2.jpg","images/ES-003/ES-003-studio-C3.jpg"],
+      "outdoor": ["images/ES-003/ES-003-garden-A1.jpg","images/ES-003/ES-003-garden-A2.jpg","images/ES-003/ES-003-garden-A3.jpg","images/ES-003/ES-003-garden-A4.jpg","images/ES-003/ES-003-garden-A5.jpg","images/ES-003/ES-003-garden-A6.jpg","images/ES-003/ES-003-garden-A7.jpg","images/ES-003/ES-003-garden-A8.jpg","images/ES-003/ES-003-garden-A9.jpg"]
+    }
+  }
+];
+
+// Get dress ID from URL
+const params = new URLSearchParams(window.location.search);
+const dressId = params.get('id');
+
+if (!dressId) {
+  showNotFound();
+} else {
+  const dress = DRESSES.find(d => d.id === dressId);
+  if (!dress) {
+    showNotFound();
+  } else {
+    document.title = `ESMERALDA SPOSA — ${dress.name}`;
+    buildDressPage(dress);
+  }
+}
+
+function showNotFound() {
+  document.getElementById('dress-content').innerHTML = `
+    <div class="not-found">
+      <h1>Dress Not Found</h1>
+      <p>요청하신 드레스를 찾을 수 없습니다.</p>
+      <a href="index.html" class="cta-btn" style="margin-top:20px">Back to Collection</a>
+    </div>
+  `;
+}
+
+function buildDressPage(d) {
+  let html = '';
+
+  // HERO SECTION
+  html += `
+    <section class="dress-hero">
+      <div class="dress-hero-images">
+        <img class="hero-main" src="${d.images.main}" alt="${d.name}">
+        <img class="hero-sub" src="${d.images.sub}" alt="${d.name} detail">
+      </div>
+      <div class="dress-hero-specs">
+        <p class="dress-id">${d.id}</p>
+        <h1 class="dress-name">${d.name}</h1>
+        <p class="dress-designer">${d.designer}</p>
+        ${d.description ? `<p class="dress-desc">${d.description}</p>` : ''}
+        <div class="spec-grid">
+          <div class="spec-item"><p class="spec-label">Silhouette</p><p class="spec-value">${d.silhouette}</p></div>
+          <div class="spec-item"><p class="spec-label">Detail</p><p class="spec-value">${d.detail}</p></div>
+          <div class="spec-item"><p class="spec-label">Sleeve</p><p class="spec-value">${d.sleeve}</p></div>
+          <div class="spec-item"><p class="spec-label">Back</p><p class="spec-value">${d.back}</p></div>
+          <div class="spec-item"><p class="spec-label">Veil</p><p class="spec-value">${d.veil}</p></div>
+          <div class="spec-item"><p class="spec-label">Venue</p><p class="spec-value">${d.venue.join(', ')}</p></div>
+        </div>
+        <div class="mood-tags">
+          ${d.mood.map(m => `<span class="mood-tag">${m}</span>`).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+
+  html += '<div class="spacer"></div>';
+
+  // LOOKBOOK SECTIONS
+  let lookNum = 0;
+
+  if (d.lookbook.indoor && d.lookbook.indoor.length > 0) {
+    lookNum++;
+    const indoorTitle = d.lookbook.indoor_title || 'The Studio';
+
+    // Fullbleed indoor image
+    const fullbleedIndoor = d.lookbook.fullbleed_indoor ? `
+      <div class="full-img narrow reveal">
+        <img src="${d.lookbook.fullbleed_indoor}" alt="${d.name} indoor hero">
+      </div>
+      <div class="spacer-sm"></div>
+    ` : '';
+
+    html += `
+      <div class="lookbook-section">
+        <div class="look-label reveal">
+          <p class="num">LOOK 0${lookNum}</p>
+          <p class="name">${indoorTitle}</p>
+        </div>
+        ${fullbleedIndoor}
+        <div class="editorial-grid">
+          ${d.lookbook.indoor.map((src, i) => `
+            <div class="item reveal ${i % 3 === 1 ? 'reveal-delay-1' : i % 3 === 2 ? 'reveal-delay-2' : ''}">
+              <img src="${src}" alt="${d.name} indoor ${i+1}" loading="lazy">
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="spacer"></div>
+    `;
+  }
+
+  if (d.lookbook.outdoor && d.lookbook.outdoor.length > 0) {
+    lookNum++;
+    const outdoorTitle = d.lookbook.outdoor_title || 'On Location';
+
+    // Fullbleed outdoor image
+    const fullbleedOutdoor = d.lookbook.fullbleed_outdoor ? `
+      <div class="full-img narrow reveal">
+        <img src="${d.lookbook.fullbleed_outdoor}" alt="${d.name} outdoor hero">
+      </div>
+      <div class="spacer-sm"></div>
+    ` : '';
+
+    html += `
+      <div class="lookbook-section">
+        <div class="look-label reveal">
+          <p class="num">LOOK 0${lookNum}</p>
+          <p class="name">${outdoorTitle}</p>
+        </div>
+        ${fullbleedOutdoor}
+        <div class="editorial-grid">
+          ${d.lookbook.outdoor.map((src, i) => `
+            <div class="item reveal ${i % 3 === 1 ? 'reveal-delay-1' : i % 3 === 2 ? 'reveal-delay-2' : ''}">
+              <img src="${src}" alt="${d.name} outdoor ${i+1}" loading="lazy">
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="spacer"></div>
+    `;
+  }
+
+  // CTA
+  html += `
+    <section class="cta-section">
+      <p class="cta-title reveal">Experience ${d.name}</p>
+      <p class="cta-sub reveal">이 드레스를 직접 입어보세요.<br>피팅 예약은 전화로 가능합니다.</p>
+      <a href="tel:02-548-4751" class="cta-btn reveal">Reserve a Fitting</a>
+      <br>
+      <a href="index.html#collection" class="back-link reveal">← Back to Collection</a>
+    </section>
+  `;
+
+  document.getElementById('dress-content').innerHTML = html;
+
+  // Activate reveal animations
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+</script>
+
+</body>
+</html>

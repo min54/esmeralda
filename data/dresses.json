@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ES-001",
+    "name": "Serenity",
+    "designer": "Imported Collection",
+    "silhouette": "A-Line",
+    "detail": "Full Lace",
+    "sleeve": "Long Sleeve",
+    "back": "V-Back with Buttons",
+    "veil": "Cathedral Length",
+    "mood": ["Classic", "Romantic"],
+    "venue": ["Cathedral", "Hotel", "Studio"],
+    "description": "클래식한 풀 레이스 A라인 드레스. 섬세한 콩단추 V백 디테일과 캐시드럴 길이의 베일이 우아한 실루엣을 완성합니다.",
+    "images": {
+      "main": "images/ES-001/main.jpg",
+      "sub": "images/ES-001/sub.jpg"
+    },
+    "featured": true,
+    "lookbook": {
+      "indoor": [
+        "images/03-indoor-A1.jpg","images/03-indoor-A2.jpg","images/03-indoor-A3.jpg",
+        "images/03-indoor-B1.jpg","images/03-indoor-B2.jpg","images/03-indoor-B3.jpg",
+        "images/03-indoor-C1.jpg","images/03-indoor-C2.jpg","images/03-indoor-C3.jpg"
+      ],
+      "outdoor": [
+        "images/04-beach-A1.jpg","images/04-beach-A2.jpg","images/04-beach-A3.jpg",
+        "images/04-beach-A4.jpg","images/04-beach-M5.jpg","images/04-beach-C6.jpg",
+        "images/04-beach-A7.jpg","images/04-beach-ECU.jpg","images/04-beach-A9.jpg"
+      ]
+    }
+  }
+]
